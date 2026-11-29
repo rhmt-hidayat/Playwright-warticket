@@ -26,6 +26,7 @@ pytest --headed        # sambil melihat browser
 pytest -k beranda      # hanya test yang namanya memuat "beranda"
 pytest -m smoke        # hanya test bertanda @pytest.mark.smoke
 pytest -m regress -v   # hanya test bertanda @pytest.mark.regress
+pytest -m login --headed --slowmo 1000
 ```
 
 Screenshot dan trace test yang gagal tersimpan di folder `test-results/`.
