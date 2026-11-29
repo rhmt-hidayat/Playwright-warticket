@@ -17,6 +17,8 @@ pip install -r requirements.txt
 playwright install chromium
 pip install pytest-base-url
 ```
+# Record
+python -m playwright codegen "https://padepokanqa.com/warticket?ruang=p57955d7yvan"
 
 ## Jalankan
 
