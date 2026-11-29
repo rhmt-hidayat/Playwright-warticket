@@ -3,8 +3,8 @@ import time
 import pytest
 from playwright.sync_api import Page, expect
 
-
-@pytest.mark.konser
+@pytest.mark.regress
+@pytest.mark.tiket
 def test_pilih_konser(warticket: Page) -> None:
     # Pilih tiket konser
     warticket.get_by_test_id("konser-harmoni-nusantara").click()
@@ -20,8 +20,8 @@ def test_pilih_konser(warticket: Page) -> None:
     expect(warticket.locator("#total")).to_have_text("Rp3.000.000")
     expect(warticket.get_by_test_id("txtCheckoutTotal")).to_be_visible()
 
-
-@pytest.mark.konser
+@pytest.mark.regress
+@pytest.mark.tiket
 def test_total_dua_tiket(warticket: Page) -> None:
 
     # Pilih tiket konser

@@ -25,6 +25,7 @@ def test_valid_user(warticket: Page) -> None:
         warticket.get_by_test_id("btnHeaderProfile")
     ).to_contain_text("Budi")
 
+
 @pytest.mark.login
 def test_cek_profil_user(warticket: Page) -> None:
     # Header pilih menu
@@ -52,6 +53,7 @@ def test_cek_profil_user(warticket: Page) -> None:
     expect(warticket.get_by_test_id("txtProfileEmail")).to_be_visible()
 
 
+@pytest.mark.smoke
 @pytest.mark.login
 def test_invalid_password(warticket: Page) -> None:
     # Buka beranda + validate button login muncul
