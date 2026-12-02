@@ -42,6 +42,7 @@ def test_bayar_tunggu(warticket: Page) -> None:
     quantity = 2
     warticket.get_by_test_id("inputCheckoutQuantity").fill(str(quantity))
 
+    # note : perbaikan get info harga sama jumlah tiket trus harga dikali jumlah tiket samain sama total bayar
     # Verifikasi total checkout
     expect(warticket.get_by_test_id("txtCheckoutTotal")).to_be_visible()
 

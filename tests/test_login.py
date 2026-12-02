@@ -37,7 +37,6 @@ def test_cek_profil_user(warticket: Page) -> None:
     warticket.get_by_test_id("btnHeaderLogin").click()
 
     # Mengisi email dan password valid
-    warticket.get_by_role("link", name="Masuk").click()
     warticket.get_by_test_id("inputLoginEmail").fill("budi@warticket.test")
     warticket.get_by_test_id("inputLoginPassword").fill("Budi12345")
     warticket.get_by_role("button", name="Masuk").click()
@@ -78,5 +77,18 @@ def test_invalid_password(warticket: Page) -> None:
     # Klik button login
     warticket.get_by_test_id("btnLoginSubmit").click()
 
-    # Assertion alert error login
-    expect(warticket.get_by_test_id("txtLoginError")).to_be_visible(timeout=30000)
+    # Verifikasi pesan error login
+    login_error = warticket.get_by_test_id("txtLoginError")
+
+    expect(login_error).to_be_visible()
+    expect(login_error).to_have_text("Email atau kata sandi salah.")
+
+    # Cek pengguna belum login
+    expect(warticket.get_by_test_id("btnHeaderLogin")).to_be_visible()
+
+    # Form login masih terbuka
+    expect(warticket.get_by_test_id("inputLoginEmail")).to_be_visible()
+    expect(warticket.get_by_test_id("inputLoginPassword")).to_be_visible()
+
+    # Tombol submit masih tersedia
+    expect(warticket.get_by_test_id("btnLoginSubmit")).to_be_visible()
