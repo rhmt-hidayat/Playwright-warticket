@@ -3,7 +3,7 @@ import pytest
 from playwright.sync_api import Page, expect
 from pages.halaman_konser import HalamanKonser
 
-@pytest.mark.dummy
+@pytest.mark.regress
 def test_total_dua_tiket(sudah_login: Page) -> None:
     konser = HalamanKonser(sudah_login)
     konser.buka("harmoni-nusantara")
