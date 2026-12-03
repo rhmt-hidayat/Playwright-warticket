@@ -11,7 +11,7 @@ from playwright.sync_api import Page, expect
     ],
 )
 
-@pytest.mark.dummy
+@pytest.mark.smoke
 def test_total_per_kategori(warticket: Page, kategori: str, jumlah: int, total: str) -> None:
     warticket.get_by_test_id("konser-harmoni-nusantara").click()
     warticket.get_by_test_id(f"kategori-{kategori}").click()

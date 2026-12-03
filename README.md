@@ -50,3 +50,21 @@ pribadimu agar test UI dan request API memakai data yang sama. Peserta kelas aut
 **Bersih** (tanpa bug) atau **Regresi** di halaman Automation Testing (kartu "WarTicket latihanmu").
 
 Akun contoh: `budi@warticket.test` / `Budi12345`.
+
+## Report
+pip install pytest-html
+pytest --html=laporan.html --tracing=retain-on-failure --screenshot=only-on-failure
+
+## CICD
+name: test
+on: [push]
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest-playwright pytest-html
+      - run: playwright install --with-deps chromium
+      - run: pytest --html=laporan.html
